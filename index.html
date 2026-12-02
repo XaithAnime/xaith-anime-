@@ -3,136 +3,176 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xaith Anime</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>Xaith Anime | Anime World</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#09090f;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;
- background:#12111b;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #302044;
-}
-.logo{font-size:23px;font-weight:bold;color:#a855f7}
-nav a{color:white;text-decoration:none;margin-left:12px}
-.hero{
- padding:45px 22px;
- background:linear-gradient(135deg,#26103e,#09090f);
-}
-.hero h1{font-size:34px;margin-bottom:10px}
-.hero p{color:#c4b5d2}
-.search{padding:20px}
-input{
- width:100%;padding:15px;border-radius:10px;
- border:1px solid #7839a8;background:#171421;
- color:white;font-size:16px;
-}
-h2{padding:0 20px;color:#c084fc}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;padding:15px;
-}
-.card{
- background:#171421;border-radius:12px;
- overflow:hidden;border:1px solid #302044;
-}
-.poster{
- height:150px;
- background:linear-gradient(145deg,#54217c,#171421);
- display:flex;align-items:center;
- justify-content:center;font-size:35px;
-}
-.card h3{padding:0 10px;font-size:16px}
-.card p{padding:0 10px;color:#aaa;font-size:12px}
-.card button{
- margin:10px;padding:10px 15px;
- background:#9333ea;color:white;
- border:0;border-radius:7px;
-}
-footer{
- padding:25px;text-align:center;
- color:#999;background:#12111b;margin-top:30px;
-}
+body{margin:0;background:#090611;color:#fff;font-family:Arial,sans-serif}
+header{background:#130d20;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #38204f}
+.logo{color:#c084fc;font-size:21px;font-weight:bold}
+nav a{color:#ddd;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{padding:35px 22px;background:linear-gradient(130deg,#501b79,#170c2c,#090611);min-height:220px}
+.hero small{color:#e9b9ff;letter-spacing:2px}
+.hero h1{font-size:32px;margin:15px 0 8px}
+.hero p{color:#ddd;line-height:1.5}
+.btn{background:#9333ea;color:white;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.search{padding:18px}
+input{width:100%;padding:14px;border-radius:10px;background:#191225;border:1px solid #7941a1;color:white;font-size:15px}
+.section-title{padding:0 18px;color:#d8a4ff}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:10px 17px}
+.filters button{white-space:nowrap;border:1px solid #62318a;background:#171020;color:white;padding:9px 14px;border-radius:20px}
+.filters button.active{background:#9333ea}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:14px}
+.card{background:#171220;border:1px solid #352044;border-radius:12px;overflow:hidden}
+.poster{height:155px;display:flex;justify-content:center;align-items:center;font-size:48px;background:linear-gradient(145deg,#672c91,#1c102c)}
+.card h3{font-size:16px;margin:12px 10px 5px}
+.card p{font-size:12px;color:#aaa;margin:7px 10px}
+.card-actions{display:flex;gap:6px;padding:8px}
+.card-actions button{flex:1;font-size:12px;padding:9px 5px;border:0;border-radius:7px;background:#8734c7;color:white}
+.card-actions .fav{background:#30213d}
+.panel{margin:18px;padding:17px;background:#171020;border-radius:12px;border:1px solid #44245e}
+.panel h2{color:#d8a4ff}
+.hidden{display:none}
+#details{position:fixed;inset:0;background:#090611f5;z-index:10;overflow:auto;padding:25px}
+.close{float:right;background:#30213d;color:white;border:0;padding:10px;border-radius:8px}
+#details h2{color:#d8a4ff}
+.episodes button{display:block;width:100%;padding:13px;margin:8px 0;background:#241633;color:white;border:1px solid #663b83;border-radius:8px;text-align:left}
+#player{background:#000;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border-radius:10px}
+footer{text-align:center;background:#130d20;padding:25px;color:#aaa;margin-top:30px}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">✦ XAITH ANIME</div>
-<nav><a href="#home">Home</a><a href="#anime">Anime</a></nav>
+<nav>
+<a href="#home">Home</a>
+<a href="#catalogue">Anime</a>
+<a href="#favorites">Saved</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
-<h1>Welcome to Xaith Anime</h1>
-<p>Your anime world starts here.</p>
-<p>Discover your next favourite anime.</p>
+<small>WELCOME TO YOUR ANIME WORLD</small>
+<h1>Discover Your Next Anime</h1>
+<p>Explore anime adventures, legendary heroes and unforgettable stories.</p>
+<a href="#catalogue"><button class="btn">Explore Anime →</button></a>
 </section>
 
 <div class="search">
-<input id="search" placeholder="Search anime..." oninput="filterAnime()">
+<input id="search" placeholder="🔍 Search anime..." oninput="render()">
 </div>
 
-<h2 id="anime">Popular Anime</h2>
+<h2 class="section-title">Explore Genres</h2>
+<div class="filters" id="filters"></div>
 
-<div class="grid" id="animeGrid">
+<h2 class="section-title" id="catalogue">Popular Anime</h2>
+<div class="grid" id="animeGrid"></div>
 
-<div class="card">
-<div class="poster">⚔️</div>
-<h3>Naruto</h3>
-<p>Action • Adventure</p>
-<button onclick="showInfo('Naruto')">Details</button>
-</div>
+<section class="panel" id="favorites">
+<h2>♥ My Favourite Anime</h2>
+<div id="favGrid" class="grid"></div>
+<p id="emptyFav">Your saved anime will appear here.</p>
+</section>
 
-<div class="card">
-<div class="poster">🏴‍☠️</div>
-<h3>One Piece</h3>
-<p>Adventure • Fantasy</p>
-<button onclick="showInfo('One Piece')">Details</button>
-</div>
-
-<div class="card">
-<div class="poster">🔥</div>
-<h3>Attack on Titan</h3>
-<p>Action • Drama</p>
-<button onclick="showInfo('Attack on Titan')">Details</button>
-</div>
-
-<div class="card">
-<div class="poster">⚡</div>
-<h3>Dragon Ball</h3>
-<p>Action • Fantasy</p>
-<button onclick="showInfo('Dragon Ball')">Details</button>
-</div>
-
-</div>
+<section class="panel" id="watch">
+<h2>Recently Added</h2>
+<p>Discover more anime titles as our catalogue grows.</p>
+</section>
 
 <footer>
-<h3>XAITH ANIME</h3>
-<p>Made for anime fans.</p>
+<h2 style="color:#c084fc">XAITH ANIME</h2>
+<p>Your anime world starts here.</p>
 <p>© 2026 Xaith Anime</p>
+<p>Free anime discovery platform.</p>
 </footer>
 
-<script>
-function filterAnime(){
- let value=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
- card.style.display=card.innerText.toLowerCase().includes(value)
- ? '' : 'none';
- });
-}
-function showInfo(name){
- alert(name + ' - Anime details coming soon!');
-}
-</script>
+<div id="details" class="hidden">
+<button class="close" onclick="closeDetails()">Close ✕</button>
+<div id="detailContent"></div>
+</div>
 
+<script>
+const anime=[
+{name:"Naruto",genre:"Action",year:2002,emoji:"🍥",description:"Follow Naruto Uzumaki on his journey to become Hokage.",episodes:220},
+{name:"One Piece",genre:"Adventure",year:1999,emoji:"🏴‍☠️",description:"Join Luffy and his crew on an incredible pirate adventure.",episodes:1000},
+{name:"Attack on Titan",genre:"Action",year:2013,emoji:"⚔️",description:"Humanity fights for survival in a world surrounded by Titans.",episodes:87},
+{name:"Dragon Ball",genre:"Action",year:1986,emoji:"🐉",description:"Follow Goku through exciting battles and adventures.",episodes:153},
+{name:"Demon Slayer",genre:"Fantasy",year:2019,emoji:"🔥",description:"Tanjiro begins a journey to protect humanity from demons.",episodes:63},
+{name:"Death Note",genre:"Mystery",year:2006,emoji:"📓",description:"A mysterious notebook changes the life of a student.",episodes:37},
+{name:"Jujutsu Kaisen",genre:"Action",year:2020,emoji:"👊",description:"Yuji enters the world of curses and sorcerers.",episodes:47},
+{name:"Spy x Family",genre:"Comedy",year:2022,emoji:"🕵️",description:"A spy, an assassin and a telepath form an unusual family.",episodes:37}
+];
+
+const genres=["All","Action","Adventure","Fantasy","Mystery","Comedy"];
+let selected="All";
+let saved=JSON.parse(localStorage.getItem("xaithFavs")||"[]");
+
+function filters(){
+document.getElementById("filters").innerHTML=genres.map(g=>
+`<button class="${selected===g?'active':''}" onclick="setGenre('${g}')">${g}</button>`
+).join("");
+}
+
+function setGenre(g){selected=g;filters();render()}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=anime.filter(a=>(selected==="All"||a.genre===selected)&&a.name.toLowerCase().includes(q));
+document.getElementById("animeGrid").innerHTML=list.length?list.map(a=>card(a)).join(""):"<p>No anime found.</p>";
+let favs=anime.filter(a=>saved.includes(a.name));
+document.getElementById("favGrid").innerHTML=favs.map(a=>card(a)).join("");
+document.getElementById("emptyFav").style.display=favs.length?"none":"block";
+}
+
+function card(a){
+return `<article class="card">
+<div class="poster">${a.emoji}</div>
+<h3>${a.name}</h3>
+<p>${a.genre} • ${a.year}</p>
+<div class="card-actions">
+<button onclick="openDetails('${a.name}')">Details</button>
+<button class="fav" onclick="toggleFav('${a.name}')">${saved.includes(a.name)?"♥":"♡"}</button>
+</div></article>`;
+}
+
+function toggleFav(name){
+saved=saved.includes(name)?saved.filter(x=>x!==name):[...saved,name];
+localStorage.setItem("xaithFavs",JSON.stringify(saved));
+render();
+}
+
+function openDetails(name){
+let a=anime.find(x=>x.name===name);
+document.getElementById("detailContent").innerHTML=`
+<h1 style="color:#c084fc">${a.emoji} ${a.name}</h1>
+<p>${a.genre} • ${a.year}</p>
+<p>${a.description}</p>
+<h3>Episodes</h3>
+<p>${a.episodes} episodes listed</p>
+<div class="episodes">
+${Array.from({length:Math.min(a.episodes,12)},(_,i)=>
+`<button onclick="selectEpisode('${a.name}',${i+1})">Episode ${i+1} — View episode</button>`).join("")}
+</div>
+<div id="player" class="hidden">
+<div><h3>Episode selected</h3><p id="episodeInfo"></p>
+<p>Add a video you own or have permission to stream to enable playback.</p></div>
+</div>`;
+document.getElementById("details").classList.remove("hidden");
+}
+
+function selectEpisode(name,n){
+document.getElementById("player").classList.remove("hidden");
+document.getElementById("episodeInfo").textContent=name+" — Episode "+n;
+}
+
+function closeDetails(){
+document.getElementById("details").classList.add("hidden");
+}
+
+filters();
+render();
+</script>
 </body>
 </html>
